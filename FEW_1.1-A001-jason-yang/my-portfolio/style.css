@@ -1,0 +1,246 @@
+:root {
+    --color-primary-dark: #1E293B;
+    --color-page-canvas: #F8FAFC;
+    --color-card-surface: #FFFFFF;
+    --color-body-text: #334155;
+    --color-primary-accent: #0284C7;
+    --color-accent-hover: #0369A1;
+    --color-nav-hover: #38BDF8;
+    --color-section-alt: #F1F5F9;
+    --color-border: #CBD5E1;
+}   
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-page-canvas);
+    color: var(--color-body-text);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: var(--color-primary-dark);
+    margin-bottom: 12px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 48px 0;
+}
+
+.section-alt {
+    background-color: var(--color-section-alt);
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-primary-dark);
+    color: var(--color-card-surface);
+    padding: 16px 0;
+}
+
+.brand {
+    color: var(--color-card-surface);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.nav-links a {
+    color: var(--color-card-surface);
+    text-decoration: none;
+}
+
+.nav-links a:hover, .nav-links a:focus {
+    color: var(--color-nav-hover);
+}
+
+.profile-img {
+    width: 140px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.edu-item {
+    border-left: 3px solid var(--color-primary-accent);
+    padding-left: 12px;
+    margin-bottom: 14px;
+}
+
+.card {
+    background-color: var(--color-card-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.card ul, .contact-layout ul {
+    padding-left: 20px;
+}
+
+.card li, .contact-layout li {
+    margin-bottom: 6px;
+}
+
+.card-img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    cursor: zoom-in;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.card-img:hover {
+    opacity: 0.85;
+}
+
+.card-grid, .experience-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+    outline: 2px solid var(--color-accent-hover);
+    border-color: var(--color-primary-accent);
+}
+
+.btn {
+    background-color: var(--color-primary-accent);
+    color: var(--color-card-surface);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn:hover, .btn:focus {
+    background-color: var(--color-accent-hover);
+}
+
+.site-footer {
+    background-color: var(--color-primary-dark);
+    color: var(--color-card-surface);
+    text-align: center;
+    padding: 20px 0;
+}
+
+.site-footer p {
+    margin-bottom: 0;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.lightbox:target {
+    display: flex;
+}
+
+.lightbox img {
+    position: relative;
+    z-index: 1;
+    max-width: 90%;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+}
+
+.lightbox-close {
+    position: absolute;
+    inset: 0;
+    cursor: zoom-out;
+    text-decoration: none;
+}
+
+@media (min-width: 768px) {
+    .about-layout {
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .profile-img {
+        margin-bottom: 0;
+    }
+
+    .contact-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
