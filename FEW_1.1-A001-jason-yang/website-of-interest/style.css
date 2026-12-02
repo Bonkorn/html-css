@@ -1,0 +1,242 @@
+:root {
+    --color-primary-dark: #7C2D12;
+    --color-page-canvas: #FFFBF5;
+    --color-card-surface: #FFFFFF;
+    --color-body-text: #334155;
+    --color-primary-accent: #EA580C;
+    --color-accent-hover: #C2410C;
+    --color-nav-hover: #FDBA74;
+    --color-section-alt: #FFF3E0;
+    --color-border: #FED7AA;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-page-canvas);
+    color: var(--color-body-text);
+    line-height: 1.6;
+}
+
+.kicker {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--color-primary-accent);
+    margin-bottom: 4px;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--color-primary-dark);
+    margin-bottom: 12px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 48px 0;
+}
+
+.section-alt {
+    background-color: var(--color-section-alt);
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-primary-dark);
+    color: var(--color-card-surface);
+    padding: 16px 0;
+}
+
+.brand {
+    color: var(--color-card-surface);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.nav-links a {
+    color: var(--color-card-surface);
+    text-decoration: none;
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+    color: var(--color-nav-hover);
+}
+
+.hero-video {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.fact-item {
+    border-left: 3px solid var(--color-primary-accent);
+    padding-left: 12px;
+    margin-bottom: 14px;
+}
+
+.card {
+    background-color: var(--color-card-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.card ul,
+.details-layout ul {
+    padding-left: 20px;
+}
+
+.card li,
+.details-layout li {
+    margin-bottom: 6px;
+}
+
+.card-img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    cursor: zoom-in;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.card-img:hover {
+    opacity: 0.85;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.btn {
+    background-color: var(--color-primary-accent);
+    color: var(--color-card-surface);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn:hover,
+.btn:focus {
+    background-color: var(--color-accent-hover);
+}
+
+.site-footer {
+    background-color: var(--color-primary-dark);
+    color: var(--color-card-surface);
+    text-align: center;
+    padding: 20px 0;
+}
+
+.site-footer p {
+    margin-bottom: 0;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.lightbox:target {
+    display: flex;
+}
+
+.lightbox img {
+    position: relative;
+    z-index: 1;
+    max-width: min(90%, 760px);
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.lightbox-close {
+    position: absolute;
+    inset: 0;
+    cursor: zoom-out;
+    text-decoration: none;
+}
+
+.details-layout a {
+    color: var(--color-primary-accent);
+}
+
+@media (min-width: 768px) {
+    .details-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card-grid:has(> :nth-child(even):last-child) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

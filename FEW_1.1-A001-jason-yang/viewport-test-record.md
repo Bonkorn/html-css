@@ -30,18 +30,22 @@ One fix that I made after the tests:
 
 | Width | Check | Result |
 | --- | --- | --- |
-| 390px | Navigation, text, images, section order, sideways scrolling | |
-| 768px | Tablet spacing, repeated items, image sizes | |
-| 1200px | Desktop layout, line length, spacing | |
+| 390px | Navigation, text, images, section order, sideways scrolling | Sticky header and 5 nav links wrap cleanly without horizontal overflow; looping hero video stacks above title and intro; all cards stack in 1 column; sections follow exact order. |
+| 768px | Tablet spacing, repeated items, image sizes | Levels, Mechanics, and Game Modes display in 2-column card grids; Game Details & Official Links splits into 2 columns; hero video and `16:9` screenshots scale proportionally. |
+| 1200px | Desktop layout, line length, spacing | Content centers inside 900px container with readable line length; Levels expands to 3 columns while 4-card Mechanics and Game Modes stay balanced in 2x2 grids; lightbox opens centered on screen. |
 
 Links that I tested:
 
-[Write each link that you tested.]
+* Sticky navbar & brand links (`#overview`, `#levels`, `#mechanics`, `#modes`, `#details`) — scroll smoothly and stop below the sticky header (`scroll-padding-top: 80px`).
+* Gameplay screenshot links (`#img-levels-0` to `#img-levels-2`, `#img-world-mode-0` to `#img-world-mode-3`, `#img-battle-mode-0` to `#img-battle-mode-1`, `#img-endless-mode-0` to `#img-endless-mode-1`) and `#close` — enlarge centered on screen and close when clicking either the image or dark backdrop while keeping scroll position.
+* External links (`PICO PARK Official Portal`, `PICO PARK Game Overview`, `TECOPARK Developer Site`, `Steam Store (PC)`, and `Nintendo eShop (Nintendo Switch)`) — open properly in a new tab.
 
 Images that I checked:
 
-[Write each image that loaded, and each alt text that you fixed.]
+* Loaded all 11 gameplay screenshots (`levels-0.png`, `levels-1.png`, `levels-2.png`, `world-mode-0.png`, `world-mode-1.png`, `world-mode-2.png`, `world-mode-3.png`, `battle-mode-0.png`, `battle-mode-1.png`, `endless-mode-0.png`, `endless-mode-1.png` at `400x225`), plus `favicon.ico` and the looping `preview.mp4` hero video (`900x506`).
+* Verified `16:9` `width` and `height` attributes on every screenshot and video, descriptive `alt` text on all 11 images, and `aria-label` attributes on the hero video and lightbox close links.
 
 One fix that I made after the tests:
 
-[Write the problem and the change.]
+* **Problem:** At `1200px`, the 4-card `#mechanics` and `#modes` grids wrapped into 3 cards on the top row and 1 lone card below, and clicking directly on an enlarged lightbox image did not close the overlay.
+* **Change:** Added `.card-grid:has(> :nth-child(even):last-child)` at `min-width: 1024px` to arrange even-numbered card sections into 2x2 grids, and set `pointer-events: none` on `.lightbox img` so clicking anywhere on or outside the image closes it.
