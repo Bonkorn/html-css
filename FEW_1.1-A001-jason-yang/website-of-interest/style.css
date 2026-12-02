@@ -19,6 +19,7 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
+    scrollbar-gutter: stable;
 }
 
 body {
@@ -68,13 +69,26 @@ p {
     z-index: 100;
     background-color: var(--color-primary-dark);
     color: var(--color-card-surface);
-    padding: 16px 0;
+    padding: 20px 0;
+    border-bottom: 3px solid var(--color-primary-accent);
+    box-shadow: 0 2px 10px rgba(124, 45, 18, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.site-header.header-hidden {
+    transform: translateY(-100%);
+}
+
+.site-header:focus-within {
+    transform: translateY(0);
 }
 
 .brand {
     color: var(--color-card-surface);
     text-decoration: none;
+    font-size: 20px;
     font-weight: bold;
+    letter-spacing: 0.3px;
 }
 
 .navbar {
@@ -82,24 +96,36 @@ p {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 14px;
 }
 
 .nav-links {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 8px;
 }
 
 .nav-links a {
+    display: inline-block;
     color: var(--color-card-surface);
     text-decoration: none;
+    font-size: 16px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .nav-links a:hover,
 .nav-links a:focus {
+    background-color: rgba(255, 255, 255, 0.12);
     color: var(--color-nav-hover);
+}
+
+.nav-links a.active {
+    background-color: var(--color-primary-accent);
+    color: var(--color-card-surface);
+    font-weight: bold;
 }
 
 .hero-video {
