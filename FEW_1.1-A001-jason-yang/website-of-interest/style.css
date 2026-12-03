@@ -243,6 +243,7 @@ p {
 
 .details-layout a {
     color: var(--color-primary-accent);
+    text-decoration: none;
 }
 
 @media (min-width: 768px) {
