@@ -8,7 +8,7 @@
     --color-nav-hover: #38BDF8;
     --color-section-alt: #F1F5F9;
     --color-border: #CBD5E1;
-}   
+}
 
 * {
     box-sizing: border-box;
@@ -28,7 +28,9 @@ body {
     line-height: 1.6;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     color: var(--color-primary-dark);
     margin-bottom: 12px;
 }
@@ -88,7 +90,8 @@ p {
     text-decoration: none;
 }
 
-.nav-links a:hover, .nav-links a:focus {
+.nav-links a:hover,
+.nav-links a:focus {
     color: var(--color-nav-hover);
 }
 
@@ -114,11 +117,13 @@ p {
     padding: 20px;
 }
 
-.card ul, .contact-layout ul {
+.card ul,
+.contact-layout ul {
     padding-left: 20px;
 }
 
-.card li, .contact-layout li {
+.card li,
+.contact-layout li {
     margin-bottom: 6px;
 }
 
@@ -137,7 +142,8 @@ p {
     opacity: 0.85;
 }
 
-.card-grid, .experience-list {
+.card-grid,
+.experience-list {
     display: grid;
     grid-template-columns: 1fr;
     gap: 20px;
@@ -169,7 +175,8 @@ p {
     font-weight: bold;
 }
 
-.contact-form input, .contact-form textarea {
+.contact-form input,
+.contact-form textarea {
     width: 100%;
     padding: 10px;
     margin-bottom: 14px;
@@ -178,7 +185,8 @@ p {
     font-family: inherit;
 }
 
-.contact-form input:focus, .contact-form textarea:focus {
+.contact-form input:focus,
+.contact-form textarea:focus {
     outline: 2px solid var(--color-accent-hover);
     border-color: var(--color-primary-accent);
 }
@@ -192,7 +200,8 @@ p {
     cursor: pointer;
 }
 
-.btn:hover, .btn:focus {
+.btn:hover,
+.btn:focus {
     background-color: var(--color-accent-hover);
 }
 
@@ -270,5 +279,9 @@ p {
 @media (min-width: 1024px) {
     .card-grid {
         grid-template-columns: repeat(3, 1fr);
+    }
+
+    .experience-list {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
