@@ -137,6 +137,11 @@ p {
     margin-bottom: 16px;
 }
 
+.overview-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
 .fact-item {
     border-left: 3px solid var(--color-primary-accent);
     padding-left: 12px;
@@ -257,12 +262,18 @@ p {
 }
 
 @media (min-width: 1024px) {
+
+    .overview-layout {
+        grid-template-columns: 0.5fr 1fr;
+        gap: 24px;
+    }
+
     .card-grid {
         grid-template-columns: repeat(3, 1fr);
     }
 
     .card-grid:has(> :nth-child(even):last-child) {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(4, 1fr);
     }
 }
 
@@ -270,6 +281,7 @@ p {
     from {
         opacity: 0;
     }
+
     to {
         opacity: 1;
     }
